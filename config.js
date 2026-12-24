@@ -1,0 +1,41 @@
+// Edit words here. One caption per photo, in order.
+const CONFIG = {
+  "title": "happy 1st anniversary, my babylablabs",
+  "date": "12.25.26",
+  "music": "assets/music.mp3",
+  "captions": [
+    "sa airbnb! isa to sa mga fav pic ko natin na magkasama tayo hehe, parehas pa tayo nakangiti!!",
+    "",
+    "",
+    "cute lang eh",
+    "",
+    "wow holding hands sa grab oh HAHAHAHAHJ",
+    "AY NAKATULOGG!!",
+    "AY NAKATULOGG!! (2)",
+    "AY NAKATULOGG!! (3)",
+    "cute natin",
+    "i mish yu :( i love you",
+    "",
+    "",
+    "",
+    "wao first date sa freedom oh yieee",
+    "luh ban2s",
+    "posa",
+    "luh luh luh",
+    "HEHEHE CUTE hike pa sa roblox ih",
+    "tamang listen sa mga nagcchismisan",
+    "nasa church ang dalawang magaslaw",
+    "",
+    "",
+    "bacon girl x geng geng na maraming tattoo",
+    "HAHAGAHAHA I LOVE YOU",
+    "TOLOG NA TOLOG ANG BABY KO NA YAN",
+    "#MOGGED",
+    "pakak",
+    "i love you baby ko <3 i have a letter for you below hihihi"
+  ],
+  "greeting": "to my one and only babylablabs,",
+  "letter": "hello, mahal ko! happy 1st anniversary sa atin!! i love you so much <3\n\nsa loob ng 12 months na magkasama tayo, marami na tayong napagdaanan, anddd even though hindi tayo laging magkasama side by side, we still managed to stay strong and make things work. sa lahat ng challenges na pinagdaanan natin, i'm really grateful na hindi natin sinukuan ang isa't isa. ang haba ng patience mo sa akin, baby, kaya thank you so much. i appreciate you more than you know, and i love you so, so much. alam ko rin na may mga pagkukulang ako as your partner, and i'm sorry for the times na hindi ko naibibigay or naipapakita sayo yung love na deserve mo. pasensya ka na, baby. i'm still learning and trying my best to become a better partner for you. i hope you know that i'll always try to make things better for us\n\npasensya na rin, baby, kasi wala akong material gift na maibibigay sau ngayon hueueu wala pa kasi akong ipon eh T__T, kaya itong letter na lang muna yung gift ko sayo. i hope kahit papaano, maramdaman mo through these words kung gaano kita kamahal na mahal na mahal my baby dandan\n\ni miss you so much, baby :( gustong-gusto talaga kitang ihatid sa dec 29 sa airport para man lang makita at makasama pa kita kahit saglit bago ka umalis, pero hindi na kita mahahatid. ang hirap na naman ng magkakalayo tayo for 3 yrs, pero sana kayanin pa natin, okay? sana marami pa tayong anniversaries na ice-celebrate together. tatagan pa natin, baby\n\nat tsaka, baby, please, wag na wag kang mag-o-overthink na baka ipagpalit kita sa kung sino man, kasi hinding-hindi ko kayang gawin sayo 'yon. mahal na mahal kita, and the last thing i would ever want is to hurt you. ikaw ang mahal ko, baby, and i hope you never doubt that. okayy??!!\n\nkapag nalulungkot ka ron, baby, or kaya naman nah-home-sick ka, nandito lang ako palagi. kausapin mo ako whenever you want. bulabugin mo araw ko HEHEHE, OKAY NA OKAY YON SAKIN, MATUTUWA PA AKO!! kahit gaano tayo kalayo, i want you to feel na may kasama ka pa rin at may taong handang makinig sayo anytime\n\ni love you so much, baby. kahit minsan hindi ko naipapakita through my actions or words, please keep this in mind, mahal na mahal kita. i'm so grateful na ikaw yung kasama ko sa journey na 'to, and i wouldn't trade what we have for anything.\n\nhappy 1st anniversary ulit, mahal ko!! here's to more months and years of loving each other, growing together, and choosing each other every single day. i love you always, babyyyy!! <3",
+  "signature": "from your baby gem"
+};
+CONFIG.photos = CONFIG.captions.map((_, i) => `assets/photos/${String(i + 1).padStart(2, "0")}.jpg`);

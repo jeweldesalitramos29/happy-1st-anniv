@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>for my babylablabs</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5Q3 10 4 9L10.5 3.6Q12 2.5 13.5 3.6L20 9Q21 10 20.5 10.5M5.5 10V17.5Q5.5 20 8 20H9.5V16Q9.5 14 12 14T14.5 16V20H16Q18.500 20 18.500 17.500V10"/></svg></button>
+<div id="gate"><div><h2>for my babylablabs</h2><button id="enter" aria-label="I love you. Tap to open"><svg viewBox="0 0 120 108" aria-hidden="true"><path d="M60 102C54 102 6 70 6 37C6 18 20 6 36 6C47 6 56 13 60 21C64 13 73 6 84 6C100 6 114 18 114 37C114 70 66 102 60 102Z"/><text x="60" y="54">i love you</text></svg></button></div></div>
+<audio id="song" loop autoplay preload="auto"></audio>
+
+<header>
+  <h1 id="title"></h1>
+  <p id="date"></p>
+</header>
+
+<main>
+  <section aria-label="Photo album">
+  <button id="cam" aria-label="Take a photo"><svg viewBox="0 0 300 220" aria-hidden="true">
+  <rect x="52" y="12" width="70" height="30" rx="8" fill="#C5DFA0"/><rect x="222" y="18" width="42" height="20" rx="9" fill="#F0C0C8" stroke="#8fae74" stroke-width="4"/>
+  <rect x="10" y="34" width="280" height="178" rx="30" fill="#FFDCE2" stroke="#8fae74" stroke-width="5"/>
+  <path d="M12 112H288V180Q288 210 258 210H42Q12 210 12 180Z" fill="#C5DFA0"/><path d="M12 112H288" stroke="#8fae74" stroke-width="5"/>
+  <rect x="30" y="50" width="54" height="36" rx="8" fill="#8fae74"/><rect x="38" y="57" width="22" height="9" rx="4" fill="#C5DFA0"/>
+  <rect id="lamp" x="214" y="50" width="56" height="36" rx="8" fill="#fff" stroke="#8fae74" stroke-width="4"/>
+  <circle cx="150" cy="111" r="70" fill="#F0C0C8" stroke="#8fae74" stroke-width="5"/><circle cx="150" cy="111" r="52" fill="#8fae74"/><circle cx="150" cy="111" r="34" fill="#a9c98c" stroke="#C5DFA0" stroke-width="5"/>
+  <circle cx="136" cy="97" r="10" fill="#fff"/><circle cx="163" cy="124" r="4" fill="#FFDCE2"/>
+  <path d="M249 150c-9-12-28 2 0 22 28-20 9-34 0-22Z" fill="#FFDCE2"/><rect x="70" y="192" width="160" height="9" rx="4" fill="#8fae74"/></svg></button>
+  <div id="slot" hidden><figure id="shot"><img alt=""><figcaption></figcaption></figure></div>
+  <nav id="nav" hidden><button id="prev">back</button><span id="count"></span><button id="next">next</button></nav>
+  <div id="bar" hidden><i></i></div>
+</section>
+
+  <section id="post" hidden>
+    <h2>a letter for you &lt;3</h2>
+    <div id="mat">
+      <button id="env" aria-label="Open the envelope"><svg id="fold" viewBox="-150 -80 300 390" aria-hidden="true"></svg><span class="paper">for you, baby ♡</span></button>
+      <p id="step" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="reel" hidden>
+    <h2>us &lt;3</h2>
+    <button id="slide" aria-label="Pause or play the slideshow"><img alt=""><span></span></button>
+  </section>
+</main>
+
+<dialog id="letter">
+  <article><p id="greet"></p><div id="body"></div><p id="sign"></p></article>
+  <button id="close">Fold it back</button>
+</dialog>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
