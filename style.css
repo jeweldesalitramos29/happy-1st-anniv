@@ -32,11 +32,7 @@ nav{display:flex;justify-content:center;align-items:center;gap:1.2rem}
 #shot img{display:block;width:100%;height:min(56vh,420px);object-fit:contain;background:var(--mint);-webkit-user-drag:none}
 #shot.cat img{background:#fff}
 #shot figcaption{font:600 1.1rem/1.35 Fredoka,sans-serif;padding-top:10px;min-height:2.8em}
-.print{animation:print .8s ease-out}
-.print img:not(.ghost){animation:develop 1.4s}
 #shot{position:relative}
-@keyframes print{from{transform:translateY(-100%)}}
-@keyframes develop{from{filter:brightness(2.2) saturate(0)}}
 #bar{width:min(70vw,300px);height:8px;margin:1rem auto;background:var(--white);border-radius:8px}
 #bar i{display:block;height:100%;background:var(--sage);border-radius:8px;transition:width .4s}
 
@@ -88,3 +84,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--wash)
 #slide::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:#c5dfa0cc;transform:rotate(3deg)}
 #slide img{display:block;width:100%;height:min(52vh,380px);object-fit:contain;background:var(--mint)}
 #slide span{display:block;min-height:3em;padding-top:10px;color:#f48fac;font:600 1.05rem/1.35 Fredoka,sans-serif}
+
+/* printing polaroids */
+#shot{z-index:1}
+#shot figcaption,#slide span{min-height:4.9em}
+#feed{position:relative;overflow:hidden;width:min(92vw,372px);margin:1rem auto 0;padding:26px 0 20px}
+#feed::before{content:"";position:absolute;z-index:3;top:0;left:2%;right:2%;height:12px;border-radius:8px;background:#8fae74}
+#slide{z-index:1;margin-top:0}

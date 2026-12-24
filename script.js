@@ -9,26 +9,31 @@ $("greet").textContent = C.greeting;
 $("body").textContent = C.letter;
 $("sign").textContent = C.signature;
 
-// Crossfade: the old photo stays on top and melts away once the new one is ready
-function swap(img, src) {
-  img.dataset.want = src;
+// Print: the new polaroid slides out over the old one, which stays put underneath
+function printCard(card, src, update) {
+  card.dataset.want = src;
   const ready = new Image();
   ready.src = src;
   ready.decode().catch(() => {}).then(() => {
-    if (img.dataset.want !== src) return;
-    const box = img.parentNode;
+    if (card.dataset.want !== src) return;
+    const box = card.parentNode;
     box.querySelectorAll(".ghost").forEach(g => g.remove());
+    const img = card.querySelector("img");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return update(img);
     let ghost;
-    if (img.getAttribute("src") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      ghost = img.cloneNode();
-      ghost.className = "ghost";
-      ghost.alt = "";
-      Object.assign(ghost.style, { position: "absolute", left: img.offsetLeft + "px", top: img.offsetTop + "px", width: img.offsetWidth + "px", height: img.offsetHeight + "px", pointerEvents: "none" });
+    if (img.getAttribute("src")) {
+      ghost = card.cloneNode(true);
+      ghost.classList.add("ghost");
+      ghost.setAttribute("aria-hidden", "true");
+      ghost.tabIndex = -1;
+      Object.assign(ghost.style, { position: "absolute", left: card.offsetLeft + "px", top: card.offsetTop + "px", width: card.offsetWidth + "px", margin: 0, zIndex: 0, pointerEvents: "none" });
+      card.after(ghost);
     }
-    img.src = src;
-    if (!ghost) return;
-    img.after(ghost);
-    ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: "ease-in-out", fill: "forwards" }).onfinish = () => ghost.remove();
+    update(img);
+    const timing = { duration: 1200, easing: "cubic-bezier(.25,.7,.3,1)" };
+    card.animate([{ translate: "0 -105%" }, { translate: "0 0" }], timing);
+    img.animate([{ filter: "brightness(1.7) saturate(.3)" }, { filter: "none" }], { duration: 1600, easing: "ease-out" });
+    ghost?.animate([{ opacity: 1 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 1200, fill: "forwards" }).finished.then(() => ghost.remove());
   });
 }
 
@@ -38,13 +43,13 @@ const seen = new Set(), total = C.photos.length;
 function show(n) {
   at = Math.max(0, Math.min(total - 1, n));
   seen.add(at);
-  const shot = $("shot"), img = shot.querySelector("img");
-  const first = $("slot").hidden;
-  swap(img, C.photos[at]);
-  img.alt = `Photo ${at + 1}`;
-  shot.querySelector("figcaption").textContent = C.captions[at] || "";
-  shot.classList.toggle("cat", at === total - 1);
-  shot.classList.toggle("print", first);
+  const shot = $("shot"), n_ = at;
+  printCard(shot, C.photos[n_], img => {
+    img.src = C.photos[n_];
+    img.alt = `Photo ${n_ + 1}`;
+    shot.querySelector("figcaption").textContent = C.captions[n_] || "";
+    shot.classList.toggle("cat", n_ === total - 1);
+  });
   $("slot").hidden = $("nav").hidden = $("bar").hidden = false;
   $("cam").classList.add("small");
   $("count").textContent = `${at + 1} of ${total}`;
@@ -129,10 +134,12 @@ $("letter").onclose = () => {
 let pic = 0, timer = null;
 function slide(n) {
   pic = n % total;
-  const img = $("slide").querySelector("img");
-  swap(img, C.photos[pic]);
-  img.alt = `Photo ${pic + 1}`;
-  $("slide").querySelector("span").textContent = C.captions[pic] || "♡";
+  const card = $("slide"), n_ = pic;
+  printCard(card, C.photos[n_], img => {
+    img.src = C.photos[n_];
+    img.alt = `Photo ${n_ + 1}`;
+    card.querySelector("span").textContent = C.captions[n_] || "♡";
+  });
 }
 const stopReel = () => { clearInterval(timer); timer = null; };
 const playReel = () => { stopReel(); timer = setInterval(() => slide(pic + 1), 3000); };
