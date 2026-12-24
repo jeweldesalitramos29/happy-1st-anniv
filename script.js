@@ -9,6 +9,29 @@ $("greet").textContent = C.greeting;
 $("body").textContent = C.letter;
 $("sign").textContent = C.signature;
 
+// Crossfade: the old photo stays on top and melts away once the new one is ready
+function swap(img, src) {
+  img.dataset.want = src;
+  const ready = new Image();
+  ready.src = src;
+  ready.decode().catch(() => {}).then(() => {
+    if (img.dataset.want !== src) return;
+    const box = img.parentNode;
+    box.querySelectorAll(".ghost").forEach(g => g.remove());
+    let ghost;
+    if (img.getAttribute("src") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      ghost = img.cloneNode();
+      ghost.className = "ghost";
+      ghost.alt = "";
+      Object.assign(ghost.style, { position: "absolute", left: img.offsetLeft + "px", top: img.offsetTop + "px", width: img.offsetWidth + "px", height: img.offsetHeight + "px", pointerEvents: "none" });
+    }
+    img.src = src;
+    if (!ghost) return;
+    img.after(ghost);
+    ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: "ease-in-out", fill: "forwards" }).onfinish = () => ghost.remove();
+  });
+}
+
 // Camera prints one photo at a time
 let at = -1, top_ = -1;
 const seen = new Set(), total = C.photos.length;
@@ -16,11 +39,12 @@ function show(n) {
   at = Math.max(0, Math.min(total - 1, n));
   seen.add(at);
   const shot = $("shot"), img = shot.querySelector("img");
-  img.src = C.photos[at];
+  const first = $("slot").hidden;
+  swap(img, C.photos[at]);
   img.alt = `Photo ${at + 1}`;
   shot.querySelector("figcaption").textContent = C.captions[at] || "";
   shot.classList.toggle("cat", at === total - 1);
-  shot.classList.remove("print"); void shot.offsetWidth; shot.classList.add("print");
+  shot.classList.toggle("print", first);
   $("slot").hidden = $("nav").hidden = $("bar").hidden = false;
   $("cam").classList.add("small");
   $("count").textContent = `${at + 1} of ${total}`;
@@ -106,10 +130,8 @@ let pic = 0, timer = null;
 function slide(n) {
   pic = n % total;
   const img = $("slide").querySelector("img");
-  img.style.animation = "none";
-  img.src = C.photos[pic];
+  swap(img, C.photos[pic]);
   img.alt = `Photo ${pic + 1}`;
-  void img.offsetWidth; img.style.animation = "";
   $("slide").querySelector("span").textContent = C.captions[pic] || "♡";
 }
 const stopReel = () => { clearInterval(timer); timer = null; };
